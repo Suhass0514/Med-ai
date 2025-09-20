@@ -37,13 +37,16 @@ const clarifySymptomPrompt = ai.definePrompt({
   name: 'clarifySymptomPrompt',
   input: {schema: ClarifySymptomInputSchema},
   output: {schema: ClarifySymptomOutputSchema},
-  prompt: `Given the following user-provided symptom description and a list of known symptoms, suggest the most relevant symptoms from the known symptoms list.
+  prompt: `You are an expert medical assistant. Your task is to analyze a user's description of their symptoms and map it to a predefined list of known medical symptoms.
 
-Symptom Description: {{{symptomDescription}}}
+Symptom Description: "{{{symptomDescription}}}"
 
-Known Symptoms: {{#each knownSymptoms}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
+Known Symptoms: {{#each knownSymptoms}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}}
 
-Ensure that the suggested symptoms are chosen exclusively from the list of known symptoms. Do not invent new symptoms.  Return a small number of the best matches.  Prioritize likely matches even if the user's description contains typos.  Use your knowledge of medical terminology to understand what the user meant.
+Your goal is to identify the most likely symptom(s) from the "Known Symptoms" list that correspond to the user's description.
+- The user may use colloquial terms, slang, or even misspell words. Use your medical knowledge to interpret their meaning. For example, "my tummy hurts" could map to "Abdominal Pain".
+- Prioritize the most probable matches. Return a small list of the best suggestions.
+- You MUST only return symptoms that are present in the "Known Symptoms" list. Do not create or suggest any symptoms not on this list.
 `,
 });
 

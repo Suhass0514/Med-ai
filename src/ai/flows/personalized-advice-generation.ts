@@ -14,13 +14,13 @@ import {z} from 'genkit';
 const PersonalizedAdviceInputSchema = z.object({
   symptoms: z
     .string()
-    .describe('A description of the identified symptoms reported by the user.'),
+    .describe('A comma-separated string of symptoms reported by the user.'),
 });
 export type PersonalizedAdviceInput = z.infer<typeof PersonalizedAdviceInputSchema>;
 
 const PersonalizedAdviceOutputSchema = z.object({
   advice: z.string().describe('Personalized advice and recommendations based on the symptoms.'),
-  nextSteps: z.string().describe('Recommended next steps for the user.'),
+  nextSteps: z.string().describe('A numbered list of recommended next steps for the user.'),
 });
 export type PersonalizedAdviceOutput = z.infer<typeof PersonalizedAdviceOutputSchema>;
 
@@ -32,11 +32,17 @@ const prompt = ai.definePrompt({
   name: 'personalizedAdvicePrompt',
   input: {schema: PersonalizedAdviceInputSchema},
   output: {schema: PersonalizedAdviceOutputSchema},
-  prompt: `You are an AI-powered healthcare chatbot. Analyze the user's reported symptoms and provide clear, patient-friendly advice and recommendations.
+  prompt: `You are an AI-powered healthcare chatbot. Your primary goal is to provide empathetic, clear, and safe advice to users based on their reported symptoms.
 
-Symptoms: {{{symptoms}}}
+IMPORTANT: You are not a doctor. Always begin your response with a clear disclaimer that your advice is for informational purposes only and is not a substitute for professional medical advice.
 
-Respond with personalized advice and recommended next steps, such as suggesting over-the-counter medicine, a doctor's visit, or going to the ER.  The tone should be clear and easy for a layperson to understand.`,
+User's Symptoms: {{{symptoms}}}
+
+Based on these symptoms, generate the following:
+1.  **Advice**: Provide patient-friendly advice and general recommendations. Be empathetic and reassuring. Explain potential causes in simple terms if possible.
+2.  **Next Steps**: Provide a clear, numbered list of actionable next steps. This could include suggesting over-the-counter remedies, advising a doctor's visit (specifying urgency, e.g., "within a few days" or "as soon as possible"), or recommending seeking immediate medical attention at an ER.
+
+The tone should be professional, caring, and easy for a layperson to understand. Avoid overly technical jargon.`,
 });
 
 const personalizedAdviceFlow = ai.defineFlow(
