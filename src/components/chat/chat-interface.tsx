@@ -136,7 +136,7 @@ export function ChatInterface() {
         {
           id: crypto.randomUUID(),
           role: 'bot',
-          content: <AdviceDisplay advice={advice.advice} nextSteps={advice.nextSteps} />,
+          content: <AdviceDisplay advice={advice.advice} nextSteps={advice.nextSteps} medications={advice.medications} />,
         },
         {
           id: crypto.randomUUID(),

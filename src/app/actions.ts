@@ -1,7 +1,7 @@
 'use server';
 
 import { clarifySymptom } from '@/ai/flows/symptom-clarification';
-import { generatePersonalizedAdvice } from '@/ai/flows/personalized-advice-generation';
+import { generatePersonalizedAdvice, PersonalizedAdviceOutput } from '@/ai/flows/personalized-advice-generation';
 import { KNOWN_SYMPTOM_NAMES } from '@/lib/symptoms';
 
 export async function getSymptomSuggestions(
@@ -24,7 +24,7 @@ export async function getSymptomSuggestions(
 
 export async function getAdvice(
   symptoms: string[]
-): Promise<{ advice: string; nextSteps: string } | null> {
+): Promise<PersonalizedAdviceOutput | null> {
   if (symptoms.length === 0) {
     return null;
   }
