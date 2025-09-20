@@ -42,7 +42,7 @@ export function SymptomSelector({
         You can select multiple symptoms.
       </p>
       <div className="flex gap-2 pt-2">
-        <Button onClick={onSubmit} variant="goo" className="bg-accent text-accent-foreground hover:bg-accent/90">
+        <Button onClick={onSubmit} className="bg-accent text-accent-foreground hover:bg-accent/90">
           Get Advice
         </Button>
       </div>
